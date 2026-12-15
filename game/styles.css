@@ -1,0 +1,174 @@
+/* styles.css — warm bookshop styling for the spot-the-difference game. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #17100b;
+  color: #f4ead6;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#app {
+  width: 1240px;
+  max-width: 96vw;
+  margin: 0 auto;
+  padding: 14px 10px 20px;
+}
+
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  background: #2b1f16;
+  border: 2px solid #c9a86a;
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.hud-title h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #ffd94d;
+  letter-spacing: 0.5px;
+}
+
+#hud-level {
+  font-size: 14px;
+  color: #d8c9a8;
+  font-style: italic;
+}
+
+.hud-stats {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.stat { text-align: center; }
+.stat-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #b8a888;
+}
+.stat strong { font-size: 20px; color: #fff6df; }
+
+#hud-counter { color: #ffd94d; }
+
+.hud-buttons { display: flex; gap: 8px; }
+
+button {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  background: #3a2a1c;
+  color: #f4ead6;
+  border: 1.5px solid #c9a86a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #54401f; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary {
+  background: #c9a86a;
+  color: #241a12;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 11px 22px;
+}
+
+#hud-progress-wrap {
+  flex-basis: 100%;
+  height: 8px;
+  background: #17100b;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#hud-progress {
+  height: 100%;
+  width: 0%;
+  background: #2fae5f;
+  transition: width 0.3s ease;
+}
+
+#stage { position: relative; margin-top: 12px; }
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: crosshair;
+  background: #241a12;
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  margin: 0;
+  background: rgba(23, 16, 11, 0.92);
+  border: 1.5px solid #c9a86a;
+  color: #fff6df;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#toast.show { opacity: 1; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 16, 11, 0.72);
+  border-radius: 10px;
+}
+.overlay.hidden { display: none; }
+
+.overlay .panel {
+  background: #2b1f16;
+  border: 2px solid #c9a86a;
+  border-radius: 14px;
+  padding: 26px 34px;
+  max-width: 620px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.overlay h2 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  color: #ffd94d;
+}
+.tagline { font-style: italic; color: #d8c9a8; margin: 4px 0 14px; }
+.howto { font-size: 15px; line-height: 1.55; color: #f4ead6; }
+.level-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+.level-pick button { text-align: left; font-size: 15px; }
+.fine { font-size: 12px; color: #b8a888; margin-top: 14px; }
+.stars { font-size: 34px; color: #ffd94d; letter-spacing: 6px; }
+#win-score, #clear-detail { font-size: 17px; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #b8a888;
+}
